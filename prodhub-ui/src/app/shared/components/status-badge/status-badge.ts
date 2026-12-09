@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
 
 @Component({
   imports: [],
@@ -6,4 +6,6 @@ import { Component } from '@angular/core';
   styleUrl: './status-badge.scss',
   templateUrl: './status-badge.html',
 })
-export class StatusBadge {}
+export class StatusBadge {
+  status = input.required<string>();
+}

@@ -10,7 +10,7 @@
   @for (product of filteredProducts(); track product.id) {
   <li>
     <strong>{{ product.name }}</strong> — {{ product.category }} — ₹{{ product.price }}
-    <app-status-badge />
+    <app-status-badge [status]="product.status" />
   </li>
   }
 </ul>
