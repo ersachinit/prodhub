@@ -1,2 +1,17 @@
-<h2>ProdHub Catalog</h2>
-<app-status-badge />
+<h2>ProdHub Catalog ({{ totalCount() }} products)</h2>
+<input type="text"
+       placeholder="Search products..."
+       [value]="searchText()"
+       (input)="onSearch($event)" />
+@if (filteredProducts().length === 0) {
+<p>No products found for "{{ searchText() }}"</p>
+} @else {
+<ul>
+  @for (product of filteredProducts(); track product.id) {
+  <li>
+    <strong>{{ product.name }}</strong> — {{ product.category }} — ₹{{ product.price }}
+    <app-status-badge />
+  </li>
+  }
+</ul>
+}
