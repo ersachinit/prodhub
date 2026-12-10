@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="ProdHub.Api/ProdHub.Api.csproj" />
+  <Project Path="ProdHub.Application/ProdHub.Application.csproj" />
+  <Project Path="ProdHub.Domain/ProdHub.Domain.csproj" />
+  <Project Path="ProdHub.Infrastructure/ProdHub.Infrastructure.csproj" />
+</Solution>

@@ -1,0 +1,11 @@
+@ProdHub.Api_HostAddress = http://localhost:5043
+
+GET {{ProdHub.Api_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{ProdHub.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
