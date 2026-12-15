@@ -1,0 +1,67 @@
+<h2>Create Product</h2>
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+  <div>
+    <label for="name">Product Name:</label><br />
+    <input id="name" type="text" formControlName="name" placeholder="e.g. ProBook 15" />
+    @if(form.controls.name.invalid && form.controls.name.touched){
+    <p style="color: red;">Product name is required.</p>
+    }
+  </div>
+  <br />
+  <div>
+    <label for="price">Price:</label><br />
+    <input id="price" type="number" formControlName="price" placeholder="e.g. 999.99" />
+    @if(form.controls.price.invalid && form.controls.price.touched){
+    <p style="color: red;">Price is required and must be a positive number.</p>
+    }
+  </div>
+  <br />
+  <div>
+    <label for="category">Category:</label><br />
+    <select id="category" formControlName="category">
+      <option value="Electronics">Electronics</option>
+      <option value="Clothing">Clothing</option>
+      <option value="Furniture">Furniture</option>
+    </select>
+  </div>
+  <br />
+  <div>
+    <label for="status">Status:</label><br />
+    <select id="status" formControlName="status">
+      <option value="Draft">Draft</option>
+      <option value="In Stock">In Stock</option>
+      <option value="Published">Published</option>
+    </select>
+  </div>
+  <br />
+  <h3>Variants</h3>
+  <div formArrayName="variants">
+    @for (variant of variants.controls; track variant; let i = $index) {
+    <div [formGroupName]="i" style="margin-bottom: 8px;">
+      <input formControlName="sku" placeholder="e.g. PROBOOK15" />
+      <input formControlName="option" placeholder="e.g. Silver" />
+      <button type="button" (click)="removeVariant(i)">Remove</button>
+      @if(variant.invalid && variant.touched){
+      <p style="color: red;margin:2px 0;">Variant information is required.</p>
+      }
+    </div>
+    }
+  </div>
+  <button type="button" (click)="addVariant()">Add Variant</button>
+
+  <br />
+  <br />
+  <button type="submit" [disabled]="form.invalid">Create Product</button>
+</form>
+@if(savedProduct(); as product) {
+<div class="success">
+  <h3>Product Created Successfully!</h3>
+  <p><strong>Name:</strong> {{ product.name }}</p>
+  <p><strong>Price:</strong> ${{ product.price }}</p>
+  <p><strong>Category:</strong> {{ product.category }}</p>
+  <p><strong>Status:</strong> {{ product.status }}</p>
+  @for (variant of product.variants; track variant) {
+    <p><strong>Variant {{ $index + 1 }}:</strong> {{ variant.sku }} - {{ variant.option }}</p>
+  }
+</div>
+}
